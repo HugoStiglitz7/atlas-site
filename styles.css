@@ -1,0 +1,225 @@
+:root {
+  --bg: #000000;
+  --ink: #ffffff;
+  --muted: #9aa3ab;
+  --line: rgba(255, 255, 255, 0.055);
+  --font: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, "Helvetica Neue", Helvetica, Arial, sans-serif;
+  color-scheme: dark;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  background: var(--bg);
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  min-height: 100svh;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font);
+  font-weight: 400;
+  font-synthesis: none;
+  line-height: 1.5;
+  letter-spacing: -0.011em;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+::selection {
+  background: rgba(255, 255, 255, 0.18);
+  color: #fff;
+}
+
+.stage {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.sky {
+  position: absolute;
+  inset: -72px;
+  background-image:
+    linear-gradient(var(--line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--line) 1px, transparent 1px);
+  background-size: 72px 72px, 72px 72px;
+  mask-image: radial-gradient(ellipse 72% 62% at 50% 46%, #000 16%, transparent 74%);
+  -webkit-mask-image: radial-gradient(ellipse 72% 62% at 50% 46%, #000 16%, transparent 74%);
+  animation: drift 90s linear infinite;
+}
+
+.beam {
+  position: absolute;
+  top: -15%;
+  left: -35%;
+  width: 22%;
+  height: 130%;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.02) 38%,
+    rgba(255, 255, 255, 0.09) 50%,
+    rgba(255, 255, 255, 0.02) 62%,
+    transparent 100%
+  );
+  filter: blur(8px);
+  animation: trace 26s linear infinite;
+}
+
+.beam span {
+  position: absolute;
+  top: 8%;
+  bottom: 8%;
+  left: 50%;
+  width: 1px;
+  background: linear-gradient(
+    180deg,
+    transparent,
+    rgba(255, 255, 255, 0.55) 50%,
+    transparent
+  );
+}
+
+main {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  min-height: 100svh;
+  padding:
+    max(28px, env(safe-area-inset-top))
+    max(20px, env(safe-area-inset-right))
+    max(32px, env(safe-area-inset-bottom))
+    max(20px, env(safe-area-inset-left));
+  text-align: center;
+}
+
+.word {
+  position: relative;
+  margin: 0;
+  max-width: 100%;
+  font-size: min(17rem, 25vw);
+  font-weight: 300;
+  letter-spacing: -0.055em;
+  line-height: 0.82;
+  animation: rise 1.05s ease both;
+}
+
+.word::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  left: 6%;
+  right: 6%;
+  top: 22%;
+  bottom: 8%;
+  background: radial-gradient(ellipse at center, rgba(255, 255, 255, 0.55), transparent 68%);
+  filter: blur(26px);
+  opacity: 0.32;
+  animation: glow 7.5s ease-in-out infinite;
+  pointer-events: none;
+}
+
+.soon {
+  margin: clamp(22px, 4vh, 40px) 0 0;
+  color: var(--ink);
+  font-size: clamp(1.15rem, 2.4vw, 1.55rem);
+  font-weight: 400;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+  animation: rise 1.05s ease 0.12s both;
+}
+
+.byline {
+  max-width: 38rem;
+  margin: clamp(16px, 2.4vh, 26px) 0 0;
+  color: var(--muted);
+  font-size: clamp(0.88rem, 2.05vw, 1.02rem);
+  font-weight: 400;
+  letter-spacing: -0.011em;
+  line-height: 1.55;
+  text-wrap: balance;
+  animation: rise 1.05s ease 0.22s both;
+}
+
+@keyframes drift {
+  to { background-position: 72px 72px, 72px 72px; }
+}
+
+@keyframes trace {
+  0% { transform: translate3d(0, 0, 0) rotate(18deg); }
+  100% { transform: translate3d(145vw, 0, 0) rotate(18deg); }
+}
+
+@keyframes glow {
+  0%, 100% { opacity: 0.2; }
+  50% { opacity: 0.5; }
+}
+
+@keyframes rise {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: none; }
+}
+
+@media (max-width: 420px) {
+  .word {
+    font-size: min(17rem, 23.5vw);
+  }
+
+  .sky {
+    background-size: 56px 56px, 56px 56px;
+  }
+}
+
+@media (max-height: 520px) {
+  main {
+    padding-top: 20px;
+    padding-bottom: 20px;
+  }
+
+  .word {
+    font-size: min(16vw, 5.5rem);
+  }
+
+  .soon {
+    margin-top: 14px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sky,
+  .beam,
+  .word,
+  .word::before,
+  .soon,
+  .byline {
+    animation: none;
+  }
+
+  .word,
+  .soon,
+  .byline {
+    opacity: 1;
+    transform: none;
+  }
+
+  .word::before {
+    opacity: 0.28;
+  }
+
+  .beam {
+    opacity: 0;
+  }
+}
