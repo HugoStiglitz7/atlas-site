@@ -29,6 +29,11 @@
 <meta name="twitter:image" content="https://hugostiglitz7.github.io/atlas-site/og.png">
 <meta name="twitter:image:alt" content="ATLAS — Coming soon">
 <link rel="stylesheet" href="styles.css">
+<script>
+  if (window.matchMedia && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    document.documentElement.classList.add("motion");
+  }
+</script>
 </head>
 <body>
 <div class="stage" aria-hidden="true">
@@ -36,6 +41,7 @@
   <div class="beam"><span></span></div>
 </div>
 <main>
+  <section class="hero">
   <h1 class="word">
     <svg class="mark" viewBox="0 0 2339.0 354.3" fill="#ffffff" role="img" aria-label="ATLAS" focusable="false">
   <title>ATLAS</title>
@@ -49,6 +55,84 @@
   </h1>
   <p class="soon">Coming soon</p>
   <p class="byline">ERP · POS · Finance —<wbr> built with Grok —<wbr> by Fröschl Computer · Handy · Foto, Liezen</p>
+  </section>
+  <section class="plan" aria-labelledby="plan-title">
+    <h2 id="plan-title">Der Plan</h2>
+    <p class="plan-note">Freigegeben am 07.12.2026</p>
+    <div class="timeline">
+      <div class="rail" aria-hidden="true"></div>
+      <div class="rail-draw" aria-hidden="true"></div>
+      <ol class="steps">
+      <li class="step is-done">
+        <span class="dot" aria-hidden="true"></span>
+        <h3>Plan freigegeben</h3>
+        <p class="when">Erledigt · 07.12.2026</p>
+        <p>Die Reihenfolge steht.</p>
+      </li>
+      <li class="step is-now" aria-current="step">
+        <span class="dot" aria-hidden="true"></span>
+        <h3>ERP-Grundgerüst und Artikel</h3>
+        <p class="when">ca. 3 Wochen · als Nächstes</p>
+        <p>Kunden und Artikel anlegen und wiederfinden.</p>
+      </li>
+      <li class="step">
+        <span class="dot" aria-hidden="true"></span>
+        <h3>Lager mit IMEI</h3>
+        <p class="when">ca. 3 Wochen</p>
+        <p>Bestand führen und ein Gerät über die IMEI finden.</p>
+      </li>
+      <li class="step">
+        <span class="dot" aria-hidden="true"></span>
+        <h3>Lieferanten und Wareneingang</h3>
+        <p class="when">derselbe Abschnitt</p>
+        <p>Ware annehmen und ins Lager legen.</p>
+      </li>
+      <li class="step">
+        <span class="dot" aria-hidden="true"></span>
+        <h3>Aufträge und Rechnungen</h3>
+        <p class="when">ca. 4 Wochen</p>
+        <p>Vom Auftrag bis zur Rechnung.</p>
+      </li>
+      <li class="step">
+        <span class="dot" aria-hidden="true"></span>
+        <h3>Belegeingang</h3>
+        <p class="when">ca. 4 Wochen</p>
+        <p>Eingangsbelege ansehen und prüfen.</p>
+      </li>
+      <li class="step">
+        <span class="dot" aria-hidden="true"></span>
+        <h3>Bank und Arbeitsfläche</h3>
+        <p class="when">derselbe Abschnitt</p>
+        <p>Zahlungen zuordnen und sehen, was offen ist.</p>
+      </li>
+      <li class="step">
+        <span class="dot" aria-hidden="true"></span>
+        <h3>Dropshipping</h3>
+        <p class="when">ca. 2 Wochen</p>
+        <p>Bestellen und rechnen, ohne eigenes Lager.</p>
+      </li>
+      <li class="step">
+        <span class="dot" aria-hidden="true"></span>
+        <h3>Atlas POS</h3>
+        <p class="when">ca. 10 Wochen</p>
+        <p>Die Kasse, sobald das ERP im Laden trägt.</p>
+      </li>
+      <li class="step">
+        <span class="dot" aria-hidden="true"></span>
+        <h3>Parallelbetrieb im Laden</h3>
+        <p class="when">ca. 6 Wochen</p>
+        <p>Neben dem heutigen Ablauf prüfen.</p>
+      </li>
+      <li class="step">
+        <span class="dot" aria-hidden="true"></span>
+        <h3>Atlas Finance</h3>
+        <p class="when">später</p>
+        <p>Die eigene Buchhaltung, nach einer eigenen Entscheidung.</p>
+      </li>
+    </ol>
+    </div>
+  </section>
 </main>
+<script src="script.js"></script>
 </body>
 </html>
